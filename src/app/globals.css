@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0a09;
+  --bg-charcoal: #12100d;
+  --bg-panel: #171410;
+  --bg-elevated: #1c1813;
+  --ink-primary: #f2e7d3;
+  --ink-secondary: #c9baa3;
+  --ink-muted: #9a8a73;
+  --amber-rim: #cfa470;
+  --amber-bright: #ebd2a7;
+  --amber-dim: #755939;
+  --hairline: rgba(242, 231, 211, 0.14);
+  --hairline-strong: rgba(242, 231, 211, 0.28);
+  --hairline-amber: rgba(207, 164, 112, 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(207, 164, 112, 0.32);
+    color: #fff8eb;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--amber-rim);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer components {
+  /* Museum hero subtle warm obsidian atmosphere */
+  .hero-vignette {
+    background:
+      radial-gradient(ellipse 46% 58% at 50% 42%, rgba(207, 164, 112, 0.14) 0%, rgba(117, 89, 57, 0.06) 36%, rgba(11, 10, 9, 0) 72%),
+      radial-gradient(ellipse 95% 80% at 50% 50%, rgba(18, 16, 13, 0) 40%, rgba(7, 6, 5, 0.88) 100%),
+      linear-gradient(180deg, rgba(11, 10, 9, 0.35) 0%, rgba(11, 10, 9, 0) 20%, rgba(11, 10, 9, 0) 72%, rgba(11, 10, 9, 0.96) 100%);
+  }
+
+  /* Archival floating museum frame with subtle bronze bevel */
+  .gallery-frame {
+    border: 1px solid rgba(207, 164, 112, 0.42);
+    background: #14110d;
+    box-shadow:
+      0 24px 54px -20px rgba(0, 0, 0, 0.92),
+      0 0 0 1px rgba(11, 10, 9, 0.8) inset,
+      0 1px 0 rgba(235, 210, 167, 0.25) inset;
+    transform-style: preserve-3d;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .gallery-frame:hover,
+  .gallery-frame:focus-visible {
+    border-color: rgba(235, 210, 167, 0.82);
+    box-shadow:
+      0 28px 64px -16px rgba(0, 0, 0, 0.95),
+      0 0 32px -12px rgba(207, 164, 112, 0.32),
+      0 1px 0 rgba(235, 210, 167, 0.4) inset;
+  }
+
+  /* Subtle archival grain overlay for museum depth */
+  .grain-overlay {
+    background-image: radial-gradient(rgba(242, 231, 211, 0.045) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.22;
+  }
+
+  /* Ghost archival plates in deep hero background */
+  .ghost-plate {
+    position: absolute;
+    background: linear-gradient(145deg, rgba(207, 164, 112, 0.14), rgba(28, 24, 19, 0.18));
+    border: 1px solid rgba(207, 164, 112, 0.12);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  /* Consistent archival editorial hairline */
+  .archival-rule {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(207, 164, 112, 0.48), rgba(242, 231, 211, 0.1) 65%, transparent);
+  }
+
+  /* Hero portrait mask blend for static fallback */
+  .portrait-fallback-mask {
+    mask-image:
+      radial-gradient(ellipse 68% 72% at 50% 42%, #000 54%, rgba(0, 0, 0, 0.5) 78%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-image:
+      radial-gradient(ellipse 68% 72% at 50% 42%, #000 54%, rgba(0, 0, 0, 0.5) 78%, transparent 100%);
+  }
+}
+
+/* Native <dialog> modal drawer following Modern Web Guidance */
+dialog.archive-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(100vw, 40rem);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--hairline-amber);
+  background-color: var(--bg-charcoal);
+  color: var(--ink-primary);
+  box-shadow: -28px 0 80px rgba(0, 0, 0, 0.85);
+}
+
+dialog.archive-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.archive-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.archive-drawer::backdrop {
+  background-color: rgba(6, 5, 4, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.archive-drawer {
+    opacity: 0;
+    translate: 24px 0;
+    transition:
+      opacity 0.24s ease-out,
+      translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+
+  dialog.archive-drawer[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    dialog.archive-drawer[open] {
+      opacity: 0;
+      translate: 24px 0;
+    }
+  }
+
+  dialog.archive-drawer::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.24s ease-out,
+      display 0.24s allow-discrete,
+      overlay 0.24s allow-discrete;
+  }
+
+  dialog.archive-drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.archive-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
